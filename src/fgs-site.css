@@ -12,7 +12,7 @@
 .fgs-header { position: relative; z-index: 40; background: linear-gradient(110deg, #fffdf7, #fff8e9); }
 .fgs-header-inner { max-width: var(--layout-max); margin: auto; padding: 7px 32px; display: flex; align-items: center; gap: 34px; }
 .fgs-brand { flex: 0 0 auto; display: block; line-height: 0; }
-.fgs-brand img { width: clamp(225px, 16.2vw, 280px); height: auto; }
+.fgs-brand img { width: clamp(225px, 16.2vw, 280px); height: auto; mix-blend-mode: multiply; }
 .fgs-nav { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .sdgs-shell .fgs-nav-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px;
