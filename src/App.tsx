@@ -791,8 +791,7 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ unitMode, onUnitChange, onOpenTheoryModal }) => {
   return (
     <section className="ds-container tool-page-header"><div className="content-card">
-      <a className="tool-return" href="/#food">← 返回智慧工具箱</a>
-      <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="laba-head">
         <div className="flex items-center gap-3">
           <div
             className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"
@@ -806,29 +805,14 @@ const Header: React.FC<HeaderProps> = ({ unitMode, onUnitChange, onOpenTheoryMod
                 className="text-lg sm:text-xl font-bold tracking-tight"
                 style={{ color: LABA_COLORS.text }}
               >
-                臘八粥食材試算表
+                臘八粥的試算
               </h1>
-              <span
-                className="text-[11px] font-semibold px-2 py-0.5 rounded-full text-white"
-                style={{ backgroundColor: LABA_COLORS.tech }}
-              >
-                v1.1.0 正式版
-              </span>
-              <span
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full text-white"
-                style={{ backgroundColor: LABA_COLORS.nature }}
-              >
-                <Sparkles className="w-3 h-3" />
-                SDGs 永續蔬食典座工藝
-              </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              佛光山正統典座烹飪心法・星雲大師臘八粥講習規約量化工程系統
-            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 ml-auto">
+        <div className="laba-head-actions">
+          <div className="laba-head-tools">
           <button
             type="button"
             onClick={onOpenTheoryModal}
@@ -840,6 +824,7 @@ const Header: React.FC<HeaderProps> = ({ unitMode, onUnitChange, onOpenTheoryMod
             <span className="hidden xs:inline">典座心法與公式</span>
           </button>
           <UnitToggle unitMode={unitMode} onChange={onUnitChange} />
+          </div>
         </div>
       </div>
     </div></section>
@@ -1913,7 +1898,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen flex flex-col font-sans antialiased"
+      className="flex flex-col font-sans antialiased"
       style={{ backgroundColor: LABA_COLORS.surface, color: LABA_COLORS.text }}
     >
       {/* 頂部導覽列 */}
@@ -1977,23 +1962,6 @@ export default function App() {
         </div>
       </main>
 
-      {/* 頁尾資訊 */}
-      <footer className="platform-footer">
-        <div className="platform-footer-inner">
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2.5 h-2.5 rounded-full inline-block"
-              style={{ backgroundColor: LABA_COLORS.primary }}
-            />
-            <span>
-              <strong>sdgs-laba-calculator</strong>・臘八粥食材試算表 (SRS v1.1.0 Approved)
-            </span>
-          </div>
-          <div>
-            核心理論相依：佛光山正統典座烹飪心法、星雲大師臘八粥講習規約
-          </div>
-        </div>
-      </footer>
 
       {/* 階段倒數計時器彈窗 */}
       <CookingTimerModal
