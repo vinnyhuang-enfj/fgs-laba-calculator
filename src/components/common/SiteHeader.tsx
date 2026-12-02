@@ -19,10 +19,10 @@ const SiteHeader: React.FC<SiteHeaderProps> = ({ current }) => (
     <div className="fgs-header-inner">
       <a className="fgs-brand" href="#calculator" aria-label="佛光山台北道場・臘八粥的試算">
         <img
-          src="/images/fgs-taipei-logo.png"
+          src="/images/logo.png"
           alt="佛光山台北道場 FO GUANG SHAN TAIPEI VIHARA"
-          width={300}
-          height={102}
+          width={330}
+          height={111}
         />
       </a>
       <nav className="fgs-nav" aria-label="臘八粥主選單">
