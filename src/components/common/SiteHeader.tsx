@@ -1,12 +1,13 @@
 import React from 'react';
+import { Soup, BookOpen, Sprout, CookingPot } from 'lucide-react';
 
 export type PageKey = 'calculator' | 'origin' | 'ingredients' | 'cooking';
 
-export const PAGES: { key: PageKey; label: string }[] = [
-  { key: 'calculator', label: '臘八粥的試算' },
-  { key: 'origin', label: '臘八粥的由來' },
-  { key: 'ingredients', label: '臘八粥的食材' },
-  { key: 'cooking', label: '臘八粥的料理' },
+export const PAGES: { key: PageKey; label: string; icon: typeof Soup }[] = [
+  { key: 'calculator', label: '臘八粥的試算', icon: Soup },
+  { key: 'origin', label: '臘八粥的由來', icon: BookOpen },
+  { key: 'ingredients', label: '臘八粥的食材', icon: Sprout },
+  { key: 'cooking', label: '臘八粥的料理', icon: CookingPot },
 ];
 
 interface SiteHeaderProps {
@@ -33,7 +34,8 @@ const SiteHeader: React.FC<SiteHeaderProps> = ({ current }) => (
             className="fgs-nav-btn"
             aria-current={current === p.key ? 'page' : undefined}
           >
-            {p.label}
+            <p.icon aria-hidden="true" />
+            <span>{p.label}</span>
           </a>
         ))}
       </nav>

@@ -22,6 +22,11 @@ import {
   Utensils,
   Filter,
   ChevronRight,
+  Soup,
+  ShoppingCart,
+  SlidersHorizontal,
+  House,
+  Landmark,
   X
 } from 'lucide-react';
 
@@ -29,12 +34,12 @@ import {
 // 1. Design Tokens & Constants (src/constants/colors.ts)
 // ==========================================
 export const LABA_COLORS = {
-  primary: '#12823D',   // 永續主綠：主按鈕 (CTA)、滑桿軌道高亮、完成徽章、LINE 複製按鈕
-  tech: '#0EA5A4',      // 科技湖水藍：SOP 步驟節點、計時器倒數進度環、分頁選中態
+  primary: '#278817',   // 主按鈕、滑桿與完成徽章
+  tech: '#278817',      // SOP 步驟節點與計時器
   data: '#2454DE',      // 專業數據藍：運算所得之重量/容量數值、數據統計容器、單位切換鈕
   nature: '#65A30D',    // 自然草綠：三寶時蔬標籤、健康提示徽章、大鍋 (≥50人) 警示橫幅
-  surface: '#F0F5F8',   // 頁面背景：全站底色
-  text: '#12332F',      // 主要文字：主標題、食材品名、核心步驟內文
+  surface: '#FFF7E5',   // 暖金色頁面背景
+  text: '#4B230F',      // 標題與主要文字
   textMuted: '#64748B', // 次要文字
 } as const;
 
@@ -754,6 +759,7 @@ const UnitToggle: React.FC<UnitToggleProps> = ({ unitMode, onChange }) => {
       <button
         type="button"
         onClick={() => onChange('metric')}
+        aria-pressed={unitMode === 'metric'}
         style={
           unitMode === 'metric'
             ? { backgroundColor: LABA_COLORS.data, color: '#FFFFFF' }
@@ -767,6 +773,7 @@ const UnitToggle: React.FC<UnitToggleProps> = ({ unitMode, onChange }) => {
       <button
         type="button"
         onClick={() => onChange('household')}
+        aria-pressed={unitMode === 'household'}
         style={
           unitMode === 'household'
             ? { backgroundColor: LABA_COLORS.data, color: '#FFFFFF' }
@@ -797,7 +804,7 @@ const Header: React.FC<HeaderProps> = ({ unitMode, onUnitChange, onOpenTheoryMod
             className="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"
             style={{ backgroundColor: LABA_COLORS.primary }}
           >
-            <ChefHat className="w-6 h-6" />
+            <Soup className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -881,7 +888,7 @@ const MetricSummaryCards: React.FC<MetricSummaryCardsProps> = ({
   totalSolidGrams,
 }) => {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="laba-metrics grid grid-cols-2 gap-3">
       {/* 總水量統計卡 */}
       <div
         className="rounded-2xl p-3.5 text-white shadow-sm relative overflow-hidden"
@@ -947,12 +954,12 @@ interface DualControlPanelProps {
 }
 
 const QUICK_PRESETS = [
-  { label: '小家庭 (4人)', servings: 4 },
-  { label: '基準配方 (10人)', servings: 10 },
-  { label: '社區聚會 (20人)', servings: 20 },
-  { label: '大寮結緣 (50人)', servings: 50 },
-  { label: '寺院百人鍋 (100人)', servings: 100 },
-  { label: '法會大鍋 (300人)', servings: 300 },
+  { label: '小家庭 (4人)', servings: 4, icon: House },
+  { label: '基準配方 (10人)', servings: 10, icon: Users },
+  { label: '社區聚會 (20人)', servings: 20, icon: Users },
+  { label: '大寮結緣 (50人)', servings: 50, icon: House },
+  { label: '寺院百人鍋 (100人)', servings: 100, icon: ChefHat },
+  { label: '法會大鍋 (300人)', servings: 300, icon: Landmark },
 ];
 
 const DualControlPanel: React.FC<DualControlPanelProps> = ({
@@ -964,6 +971,7 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
 }) => {
   const [waterInputText, setWaterInputText] = useState<string>(waterVolumeLiters);
   const [isEditingWater, setIsEditingWater] = useState<boolean>(false);
+  const waterInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!isEditingWater) {
@@ -978,12 +986,12 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
   return (
     <section
       aria-label="人數與水量雙向連動控制面板"
-      className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-5"
+      className="laba-control-panel bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-5"
     >
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h2 className="text-base sm:text-lg font-bold" style={{ color: LABA_COLORS.text }}>
-            雙向連動控制盤
+            <SlidersHorizontal aria-hidden="true" /> 雙向連動控制盤
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             支援「以人數推算水量」或「以鍋具水量反推人數」線性動態縮放
@@ -1069,6 +1077,7 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
           <div className="flex items-center gap-1.5">
             <input
               id="water-liters-input"
+              ref={waterInputRef}
               type="number"
               min={0.35}
               max={105}
@@ -1130,7 +1139,7 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
       {/* 快速情境預設按鈕 */}
       <div className="pt-2 border-t border-slate-100">
         <div className="text-xs font-semibold text-slate-500 mb-2">快速場景切換：</div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div className="laba-presets grid grid-cols-2 sm:grid-cols-3 gap-2">
           {QUICK_PRESETS.map((preset) => {
             const isSelected = servings === preset.servings;
             return (
@@ -1138,6 +1147,7 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
                 key={preset.servings}
                 type="button"
                 onClick={() => setServings(preset.servings)}
+                aria-pressed={isSelected}
                 style={
                   isSelected
                     ? { backgroundColor: LABA_COLORS.primary, color: '#FFFFFF' }
@@ -1145,11 +1155,27 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
                 }
                 className="px-2.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 hover:opacity-90 text-center"
               >
-                {preset.label}
+                <preset.icon aria-hidden="true" />
+                <span>{preset.label}</span>
               </button>
             );
           })}
         </div>
+      </div>
+      <div className="laba-control-actions">
+        <button type="button" title="將人數與水量回到 10 人基準配方" onClick={() => {
+          setServings(10);
+          setIsEditingWater(false);
+          setWaterInputText('3.50');
+        }}>
+          <RotateCcw aria-hidden="true" /> 重設為預設值
+        </button>
+        <button type="button" title="輸入鍋具水量，立即反推可供應的人數" onClick={() => {
+          waterInputRef.current?.focus();
+          waterInputRef.current?.select();
+        }}>
+          <Scale aria-hidden="true" /> 依水量反推人數
+        </button>
       </div>
     </section>
   );
@@ -1254,6 +1280,20 @@ interface IngredientTableProps {
   waterVolumeMl: number;
 }
 
+const INGREDIENT_ICONS: Record<string, number> = {
+  rice_ponlai: 0, rice_glutinous: 1, veg_bokchoy: 2, taro_cubes: 3,
+  carrot_cubes: 4, peanut_raw: 5, lotus_seed: 6, tofu_fried: 7,
+  youtiao: 8, oil_fry_rice: 9, ginger_paste: 10, soy_sauce: 11,
+  soy_paste: 12, salt: 13, mushroom_powder: 14, pepper_powder: 15,
+};
+
+const IngredientIcon = ({ id }: { id: string }) => {
+  const index = INGREDIENT_ICONS[id];
+  return <span className="laba-ingredient-icon" aria-hidden="true" style={{
+    backgroundPosition: `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 100 / 3}%`,
+  }} />;
+};
+
 const IngredientTable: React.FC<IngredientTableProps> = ({
   ingredients,
   unitMode,
@@ -1285,7 +1325,7 @@ const IngredientTable: React.FC<IngredientTableProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base sm:text-lg font-bold" style={{ color: LABA_COLORS.text }}>
-              食材採買清單 (BOM)
+              <ShoppingCart aria-hidden="true" /> 食材採買清單 (BOM)
             </h2>
             <span
               className="text-xs font-bold px-2.5 py-0.5 rounded-full text-white"
@@ -1310,7 +1350,7 @@ const IngredientTable: React.FC<IngredientTableProps> = ({
       </div>
 
       {/* 分類篩選列 (#0EA5A4 分頁選中態) */}
-      <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="laba-filters flex items-center gap-1.5 flex-wrap">
         <Filter className="w-3.5 h-3.5 text-slate-400 mr-1" />
         {(
           [
@@ -1328,6 +1368,7 @@ const IngredientTable: React.FC<IngredientTableProps> = ({
               key={tab.key}
               type="button"
               onClick={() => setSelectedCategory(tab.key)}
+              aria-pressed={active}
               style={
                 active
                   ? { backgroundColor: LABA_COLORS.tech, color: '#FFFFFF' }
@@ -1363,6 +1404,7 @@ const IngredientTable: React.FC<IngredientTableProps> = ({
                   >
                     <Check className="w-3.5 h-3.5" />
                   </span>
+                  <IngredientIcon id={item.id} />
                   <div>
                     <div
                       className={`font-bold text-sm ${isChecked ? 'line-through opacity-60' : ''}`}
@@ -1437,7 +1479,8 @@ const IngredientTable: React.FC<IngredientTableProps> = ({
                       <Check className="w-3.5 h-3.5" />
                     </span>
                   </td>
-                  <td className="py-3 px-2.5 align-top">
+                  <td className="laba-ingredient-name py-3 px-2.5 align-top">
+                    <IngredientIcon id={item.id} />
                     <div
                       className={`font-bold ${isChecked ? 'line-through opacity-60' : ''}`}
                       style={{ color: LABA_COLORS.text }}
@@ -1508,7 +1551,7 @@ const StepCard: React.FC<StepCardProps> = ({
   }, [step, waterVolumeMl, isLargeBatch]);
 
   return (
-    <div className="relative pl-7 pb-5 last:pb-0">
+    <div className="laba-sop-step relative pl-7 pb-5 last:pb-0">
       {/* 時間軸垂直導線 */}
       {step.stepIndex < 6 && (
         <div
@@ -1534,7 +1577,7 @@ const StepCard: React.FC<StepCardProps> = ({
 
       {/* 卡片本體 */}
       <div
-        className={`rounded-xl border p-3.5 transition-all ${
+        className={`laba-step-card rounded-xl border p-3.5 transition-all ${
           isCompleted
             ? 'bg-emerald-50/40 border-emerald-200'
             : 'bg-slate-50/70 border-slate-200 hover:border-teal-300'

@@ -47,6 +47,12 @@ export default function Site() {
     <div className="fgs-site">
       <SiteHeader current={page} />
 
+      <div className="fgs-hero" aria-hidden="true">
+        <div className="fgs-hero-inner">
+          <p>{PAGES.find((p) => p.key === page)?.label}</p>
+        </div>
+      </div>
+
       {/* 試算頁保持掛載，切換分頁回來時人數、勾選與計時器狀態不會重設 */}
       <div style={{ display: page === 'calculator' ? undefined : 'none' }}>
         <App />
