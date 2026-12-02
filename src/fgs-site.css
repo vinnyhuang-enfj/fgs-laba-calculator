@@ -34,9 +34,7 @@
 /* ---------- 圖片頁 ---------- */
 .fgs-site main.fgs-image-page { padding-block: 24px 40px; }
 .fgs-image-card { margin: 0 auto; max-width: 1400px; padding: clamp(8px, 1.2vw, 16px); }
-.fgs-image-card a { display: block; line-height: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
-.fgs-image-card img { display: block; width: 100%; height: auto; }
-.fgs-image-card figcaption { margin-top: 10px; text-align: center; font-size: 13px; font-weight: 300; color: var(--ds-muted); }
+.fgs-image-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
 /* ---------- 頁尾 ---------- */
 .fgs-site .platform-footer strong { font-weight: 700; }
