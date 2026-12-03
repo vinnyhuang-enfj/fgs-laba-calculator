@@ -969,9 +969,17 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
   waterVolumeLiters,
   handleWaterVolumeChange,
 }) => {
+  const [servingsInputText, setServingsInputText] = useState<string>(String(servings));
+  const [isEditingServings, setIsEditingServings] = useState<boolean>(false);
   const [waterInputText, setWaterInputText] = useState<string>(waterVolumeLiters);
   const [isEditingWater, setIsEditingWater] = useState<boolean>(false);
   const waterInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isEditingServings) {
+      setServingsInputText(String(servings));
+    }
+  }, [servings, isEditingServings]);
 
   useEffect(() => {
     if (!isEditingWater) {
@@ -1023,11 +1031,27 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
               min={1}
               max={300}
               step={1}
-              value={servings}
+              value={isEditingServings ? servingsInputText : String(servings)}
+              onFocus={() => {
+                setIsEditingServings(true);
+                setServingsInputText(String(servings));
+              }}
+              onBlur={() => {
+                const parsed = Number(servingsInputText);
+                if (servingsInputText.trim() !== '' && Number.isFinite(parsed)) {
+                  setServings(parsed);
+                }
+                setIsEditingServings(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur();
+              }}
               onChange={(e) => {
-                const val = parseInt(e.target.value, 10);
-                if (!Number.isNaN(val)) {
-                  setServings(val);
+                const text = e.target.value;
+                setServingsInputText(text);
+                const parsed = Number(text);
+                if (text !== '' && Number.isInteger(parsed) && parsed >= 1 && parsed <= 300) {
+                  setServings(parsed);
                 }
               }}
               className="w-20 text-right font-extrabold text-base px-2.5 py-1 rounded-lg border border-slate-300 focus:outline-none focus:ring-2"
@@ -1165,6 +1189,8 @@ const DualControlPanel: React.FC<DualControlPanelProps> = ({
       <div className="laba-control-actions">
         <button type="button" title="將人數與水量回到 10 人基準配方" onClick={() => {
           setServings(10);
+          setIsEditingServings(false);
+          setServingsInputText('10');
           setIsEditingWater(false);
           setWaterInputText('3.50');
         }}>
